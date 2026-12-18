@@ -1,0 +1,10 @@
+{
+  "name": "Vaibhav Tripathi Portfolio",
+  "short_name": "Vaibhav Tripathi",
+  "description": "Computer Science student and developer portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#0F1F3D",
+  "icons": []
+}

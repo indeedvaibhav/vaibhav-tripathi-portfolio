@@ -1,0 +1,371 @@
+
+.ren {
+  --ren-latte: #ece6de;
+  --ren-piombo: #8f8a86;
+  --ren-rosa: #842536;
+  --ren-rosa-alone: rgba(201, 163, 155, .5);
+  --ren-incisione: #ffffff;
+  --ren-fondo: #070606;
+  --ren-fuente: 'IM Fell English SC', Georgia, serif;
+  --ren-fuente-minu: 'Cormorant Garamond', Georgia, serif;
+  --ren-ebraico: 'Frank Ruhl Libre', 'FreeSerif', serif;
+  --ren-corsivo: 'Pinyon Script', cursive;
+  --ren-minimal: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  position: relative;
+  width: 620px;
+  height: 680px;
+  margin: 0 auto;
+  isolation: isolate;
+  color: var(--ren-latte);
+}
+.ren::before {
+  content: "";
+  position: absolute;
+  left: -40px; top: -20px;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #000 0, #000 86%, rgba(0, 0, 0, .75) 90%, rgba(0, 0, 0, .3) 95%, transparent 100%);
+  pointer-events: none;
+}
+.ren * { box-sizing: border-box; }
+.ren-defs { position: absolute; width: 0; height: 0; }
+.ren-strato { position: absolute; left: 0; top: 0; width: 620px; pointer-events: none; }
+
+
+.ren-anello { transform-origin: 310px 310px; animation: ren-gira 90s ease-in-out infinite alternate; }
+.ren-a1 { animation-duration: 60s; }
+.ren-a2 { animation-direction: alternate-reverse; animation-duration: 120s; }
+.ren-a3 { animation-duration: 100s; }
+.ren-a4 { animation-direction: alternate-reverse; animation-duration: 80s; }
+.ren-a5 { animation-duration: 140s; }
+.ren-a6 { animation-direction: alternate-reverse; animation-duration: 70s; }
+.ren-a7 { animation-duration: 110s; }
+@keyframes ren-gira { to { transform: rotate(360deg); } }
+.ren-brilla {
+  stroke: #f4eadc;
+  filter: drop-shadow(0 0 2px rgba(244, 234, 220, .9)) drop-shadow(0 0 6px rgba(201, 163, 155, .55));
+}
+.ren-brilla > g > * { animation: ren-respira 7s ease-in-out infinite alternate; }
+.ren-brilla > g > *:nth-child(2n) { animation-delay: -2.5s; animation-duration: 9s; }
+.ren-brilla > g > *:nth-child(3n) { animation-delay: -5s; animation-duration: 11s; }
+.ren-brilla text { fill: #f4eadc !important; }
+@keyframes ren-respira { from { opacity: .25; } to { opacity: .85; } }
+.ren-assi {
+  overflow: visible;
+  opacity: .45;
+  filter: drop-shadow(0 0 2px rgba(185, 179, 171, .35));
+  animation: ren-assi 9s ease-in-out infinite alternate;
+}
+@keyframes ren-assi { from { opacity: .38; } to { opacity: .55; } }
+
+
+.ren-scena { position: absolute; left: 0; top: 0; width: 620px; height: 680px; z-index: 3; pointer-events: none; }
+.ren-figura { position: absolute; left: 0; top: 0; width: 620px; height: 680px; }
+
+/* due tondi sfalsati, a eclissi */
+.ren-tondo {
+  position: absolute;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 18px #000) drop-shadow(0 0 30px rgba(0, 0, 0, .8));
+  transition: transform 1.6s ease;
+}
+.ren-tondo-1 { left: 90px; top: 100px; width: 390px; height: 390px; z-index: 2; }
+.ren-tondo-2 { left: 300px; top: 350px; width: 305px; height: 305px; z-index: 1; }
+.ren-foto {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background-size: 120%;
+  background-position: 80% 20%;
+  background-repeat: no-repeat;
+  transition: filter 1.4s ease;
+}
+.ren-foto-1 { background-image: var(--ren-image-1); background-size: contain; background-position: center; filter: none; }
+.ren-foto-2 { background-image: var(--ren-image-2); background-size: 110% auto; background-position: center; filter: none; }
+/* grana unica sopra foto e gif: la tua texture */
+.ren-pellicola {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: url(https://i.imgur.com/jzowSrB.jpeg);
+  background-size: cover;
+  background-position: ;
+  mix-blend-mode: screen;
+  opacity: .25;
+}
+
+.ren-tondo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ren-t-base { fill: none; stroke: #b9b3ab; stroke-width: .8; opacity: .45; }
+.ren-t-neon {
+  fill: none;
+  stroke: #f4efe6;
+  stroke-width: .9;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.2s ease, filter 1s;
+}
+
+/* le gif, nascoste finché non passi il mouse */
+.ren-gif {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter:grayscale(1) sepia(.20) hue-rotate(-35deg) saturate(1.0) brightness(.45) contrast(1.2);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.ren-tondo-1 .ren-gif { background-size: contain; background-position: center; background-color: #100d10; filter: none; }
+.ren-tondo-2 .ren-gif { background-size: contain; background-position: center; background-color: #100d10; filter: none; }
+
+/* in mouseover compaiono le gif, il tondo piccolo sale e passa davanti */
+.ren:hover .ren-gif { opacity: 1; }
+.ren:hover .ren-foto-2 { background-image: var(--ren-image-2); background-size: 110% auto; background-position: center; filter: none; }
+.ren:hover .ren-tondo-1 { transform: translate(-30px, -14px) scale(.94); }
+.ren:hover .ren-tondo-2 { z-index: 3; transform: translate(20px, -200px); }
+.ren:hover .ren-tondo-2 .ren-t-neon {
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 1px rgba(244, 239, 230, .9)) drop-shadow(0 0 4px rgba(244, 239, 230, .5));
+  transition: stroke-dashoffset 1.8s ease .2s, filter 1s .2s;
+}
+
+
+.ren-box {
+  position: absolute;
+  left: 50%; top: 425px;
+  width: 450px; height: 252px;
+  margin-left: -230px;
+  z-index: 5;
+  padding: 12px 38px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .9) 14%, rgba(0, 0, 0, .9) 96%, transparent);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .6s ease, transform .6s ease;
+}
+.ren-box::before, .ren-box::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(236, 230, 222, .4) 30%, rgba(236, 230, 222, .4) 70%, transparent);
+}
+.ren-box::before { top: 0; }
+.ren-box::after { bottom: 0; }
+.ren:hover .ren-box { opacity: 1; transform: none; pointer-events: auto; transition: opacity .9s ease .5s, transform .9s ease .5s; }
+.ren-testo {
+  height: 100%;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  padding-right: 6px;
+  font-family: calibri, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 1px;
+  color: #7f7a74;
+  text-align: justify;
+  text-transform: uppercase;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.ren-testo::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.ren j1, .olg j1 { font-family: ff meta; color: #c9c1b5; font-size: 9px; text-transform: none; font-style: oblique; }
+.ren j2, .olg j2 { font-style: oblique; }
+.ren j3, .olg j3 { font-family: ff meta; color: #6a645b; font-size: 7px; letter-spacing: 2.6px; text-decoration: line-through; }
+.ren j4, .olg j4 { font-family: ff meta; color: #918b84; font-size: 8px; letter-spacing: 2.2px; text-transform: none; }
+.ren j5, .olg j5 { font-family: ff meta; color: #b7aea2; font-size: 7px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: bold; }
+.ren j6, .olg j6 { font-family: ff meta; color: #817c75; font-size: 9px; text-transform: none; font-style: oblique; }
+.ren j7, .olg j7 { font-family: ff meta; color: #d7d0c5; font-size: 7px; letter-spacing: 2.6px; font-weight: bold; }
+.ren j8, .olg j8 { font-family: ff meta; color: #a59d92; font-size: 8px; letter-spacing: 2.2px; text-transform: none; }
+.ren j9, .olg j9 { font-family: ff meta; color: #8b867f; font-size: 9px; letter-spacing: 2px; text-transform: none; }
+.ren j10, .olg j10 { text-transform: none; font-size: 9px; color: #cfc6b9; text-decoration: underline; }
+.ren j11, .olg j11 { font-family: ff meta; color: #d6cec1; font-size: 8px; letter-spacing: 2.3px; text-transform: none; font-weight: bold; font-style: oblique; }
+.ren j12, .olg j12 { font-family: georgia; color: #8d877f; font-size: 8px; letter-spacing: 1px; text-transform: none; }
+.ren j13, .olg j13 { font-family: ff meta; color: #bfb5a8; font-size: 8px; letter-spacing: 2.6px; text-transform: uppercase; }
+.ren j14, .olg j14 { font-family: ff meta; color: #c6bcae; font-size: 7px; letter-spacing: 2.6px; text-transform: uppercase; }
+.ren aff1, .olg aff1 { font-family: ff meta; color: #d2c8ba; font-size: 7px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: bold; }
+.ren aff2, .olg aff2 { font-family: ff meta; color: #918a82; font-size: 8px; letter-spacing: 1.8px; text-transform: none; }
+.ren s1, .olg s1 { filter: blur(1px); transition: all ease-in-out .5s .2s; }
+.ren s1:hover, .olg s1:hover { filter: blur(0); }
+.ren-links {
+  position: absolute;
+  z-index: 6;
+  left: 0; right: 0; top: 405px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-family: ff meta;
+  font-size: 8px;
+  line-height: 10px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #bfb5a8;
+  text-shadow: 1px 1px 2px #000, 0 0 6px #000;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity .6s ease, transform .6s ease;
+}
+.ren-links::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -14px;
+  width: 340px; height: 38px;
+  margin-left: -170px;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, .9) 0, rgba(0, 0, 0, .7) 45%, transparent 100%);
+  pointer-events: none;
+}
+.ren:hover .ren-links { opacity: 1; transform: none; pointer-events: auto; transition: opacity .9s ease .5s, transform .9s ease .5s; }
+.ren-links label {
+  display: inline !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  cursor: pointer;
+  transition: color .4s ease, text-shadow .4s ease;
+}
+.ren-links label:hover { color: #b34a59 !important; text-shadow: 0 0 6px rgba(155, 35, 35, .6); }
+.ren-links a:hover { color: #b34a59 !important; text-shadow: 0 0 6px rgba(155, 35, 35, .6); }
+.ren-links span { color: #5a5550; margin: 0 4px; }
+.ren-lettore {
+  position: absolute;
+  z-index: 6;
+  left: 50%; top: 790px;
+  width: 200px;
+  margin-left: -100px;
+}
+.ren-player {
+  display: block;
+  width: 200px;
+  height: 26px;
+  margin: 0 auto;
+  background: transparent;
+  filter: invert(1) grayscale(1) brightness(.7);
+  opacity: .6;
+  transition: opacity .4s ease;
+}
+.ren-player:hover { opacity: 1; }
+.ren-player::-webkit-media-controls-enclosure { background: transparent; border-radius: 0; }
+.ren-player::-webkit-media-controls-panel { background: transparent; }
+.ren .ws-link {
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+  color: #842536;
+  transition: color .4s ease, text-shadow .4s ease;
+}
+.ren .ws-link:hover { color: #b34a59; text-shadow: 0 0 8px rgba(155, 35, 35, .6); }
+/* nome che cambia: haha'iah, al passaggio sathiel in rosso */
+.ren .ren-nome {
+  display: inline-grid;
+  cursor: default;
+  outline: none;
+  font-family: ff meta;
+  font-size: 8px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #bfb5a8;
+}
+.ren .ren-nome > span {
+  grid-area: 1 / 1;
+  text-align: center;
+  transition: opacity .8s ease, filter .8s ease;
+}
+.ren .ren-nome-b {
+  opacity: 0;
+  filter: blur(2px);
+  color: #b34a59;
+  text-shadow: 0 0 6px rgba(155, 35, 35, .6);
+}
+.ren .ren-nome:hover .ren-nome-a, .ren .ren-nome:focus .ren-nome-a { opacity: 0; filter: blur(2px); }
+.ren .ren-nome:hover .ren-nome-b, .ren .ren-nome:focus .ren-nome-b { opacity: 1; filter: none; }
+
+.ren-fit { width: 100%; height: 100%; display:flex; justify-content:center; overflow:visible; }
+.ren { transform:scale(.92); transform-origin:top center; margin-bottom:-54px !important; }
+@media(max-width:1100px){.ren{transform:scale(.82);margin-bottom:-122px!important}}
+@media(max-width:767px){.ren{transform:scale(.64);margin-bottom:-245px!important}}
+
+/* Light palette for the profile sigil; dark mode keeps the original artwork colors. */
+html[data-theme='light'] .ren {
+  --ren-fondo: #f3eadb;
+  --ren-latte: #3e2b28;
+  --ren-piombo: #75665d;
+  --ren-incisione: #000000;
+  --ren-rosa: #713747;
+  --ren-rosa-alone: rgba(113, 55, 71, .38);
+}
+html[data-theme='light'] .ren::before {
+  background: radial-gradient(circle closest-side, #f3eadb 0, #f3eadb 86%, rgba(243, 234, 219, .78) 90%, rgba(243, 234, 219, .3) 95%, transparent 100%);
+}
+html[data-theme='light'] .ren-tondo {
+  filter: drop-shadow(0 0 18px rgba(66, 43, 38, .22)) drop-shadow(0 0 30px rgba(66, 43, 38, .12));
+}
+html[data-theme='light'] .ren-foto-1 {
+  filter: sepia(.18) saturate(.82) brightness(1.04);
+}
+html[data-theme='light'] .ren-pellicola {
+  mix-blend-mode: multiply;
+  opacity: .12;
+}
+html[data-theme='light'] .ren-t-base { stroke: #806f62; }
+html[data-theme='light'] .ren-t-neon { stroke: #713747; }
+html[data-theme='light'] .ren-box {
+  background: linear-gradient(90deg, transparent, rgba(243, 234, 219, .96) 14%, rgba(243, 234, 219, .96) 96%, transparent);
+}
+html[data-theme='light'] .ren-box::before,
+html[data-theme='light'] .ren-box::after {
+  background: linear-gradient(90deg, transparent, rgba(113, 55, 71, .35) 30%, rgba(113, 55, 71, .35) 70%, transparent);
+}
+html[data-theme='light'] .ren-testo { color: #5e5049; }
+html[data-theme='light'] .ren-links {
+  color: #4c3337;
+  text-shadow: 1px 1px 2px rgba(243, 234, 219, .9), 0 0 6px rgba(243, 234, 219, .9);
+}
+html[data-theme='light'] .ren-links::before {
+  background: radial-gradient(ellipse closest-side, rgba(243, 234, 219, .96) 0, rgba(243, 234, 219, .75) 45%, transparent 100%);
+}
+
+
+/* Keep the complete sigil visible in the hero and make its hover copy readable. */
+.ren {
+  transform: translateY(-32px) scale(.92);
+}
+.ren-testo {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: .7px;
+}
+.ren j4, .olg j4 {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+.ren j13, .olg j13 {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+@media(max-width:1100px) {
+  .ren { transform: translateY(-24px) scale(.82); }
+}
+@media(max-width:767px) {
+  .ren { transform: translateY(-12px) scale(.64); }
+  .ren-testo { font-size: 10px; line-height: 1.4; }
+}
+
+
